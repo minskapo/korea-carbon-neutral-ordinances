@@ -1,79 +1,36 @@
-# 전국 탄소중립 기본조례 전문 아카이브
+# 전국 탄소중립 기본조례 아카이브
 
-전국 245개 지방자치단체(17 광역 + 228 기초)의 탄소중립·기후위기 대응 기본조례 원문을 마크다운 형식으로 수집한 아카이브입니다.
+전국 지방자치단체의 기후위기 대응을 위한 탄소중립·녹색성장 기본조례 원문 마크다운 아카이브입니다.
 
-- **수집 기준**: 탄소중립·녹색성장 기본조례, 기후위기 대응 기본조례, 저탄소 녹색성장 기본조례 등 명칭 불문
-- **원문 출처**: [법제처 국가법령정보센터](https://www.law.go.kr)
-- **수집 시점**: 2026년 4월
-- **확인 방법**: 법제처 자치법규 API (DRF), Korean Law MCP, 법망 MCP
+- **수집 완료**: 242개 / 243개 지자체 (제주 행정시·군위군 제외)
+- **파일명 형식**: `{행정안전부 지자체코드}_{조례명}.md`
+- **데이터 출처**: [법제처 자치법규 정보시스템](https://www.law.go.kr)
 
-## 현황 요약
-
-| 구분 | 수 |
-|------|----|
-| 원문 수집 완료 | 240개 |
-| 미확인 (법제처 미등록) | 2개 |
-| 미제정 | 1개 |
-| 자치권 없음 (행정시·편입) | 2개 |
-| **전체** | **245개** |
+---
 
 ## AI 에이전트 활용 안내
 
-이 아카이브는 AI 에이전트가 한국 지방정부 탄소중립 조례를 분석·비교하는 데 활용할 수 있도록 구조화되어 있습니다.
+이 아카이브는 AI 에이전트가 한국 지방자치단체 탄소중립 정책을 분석할 때 활용할 수 있도록 구성되었습니다.
 
-### 파일 구조
+**파일 접근 방법**
+- 특정 지자체 조례: `ordinances/{코드}_{조례명}.md`
+- 아래 표에서 지자체코드 확인 후 해당 파일 직접 참조
+- `(미제정)`: 해당 지자체에 탄소중립 기본조례 없음 (저탄소 녹색성장 기본조례만 있거나 미제정)
+- `(미확인)`: 조례 존재 여부 미확인 (법제처 API 인코딩 오류 등)
+- `(해당없음)`: 독립 조례 제정 권한 없는 행정시 또는 편입된 지자체
 
-```
-ordinances/
-  {시군구코드}_{조례명}.md    # 조례 원문 마크다운
-```
+**주요 분석 가능 내용**
+- 조례 구성 요소 비교 (위원회, 계획, 책임관 등)
+- 지역별 탄소중립 비전 및 목표 설정 방식
+- 정의로운 전환, 주민참여, 기후적응 조항 포함 여부
 
-- **시군구코드**: 행정안전부 표준 지방자치단체 코드 (5자리)
-  - 광역자치단체: 11000(서울), 26000(부산), 27000(대구), 28000(인천), 29000(광주), 30000(대전), 31000(울산), 36000(세종), 41000(경기), 43000(충북), 44000(충남), 46000(전남), 47000(경북), 48000(경남), 50000(제주), 51000(강원), 52000(전북)
-  - 기초자치단체: 광역코드 앞 2자리 + 3자리 순번 (예: 11110 = 서울 종로구)
+---
 
-### 마크다운 파일 구조
+## 지자체별 조례 현황
 
-각 조례 파일은 다음 섹션으로 구성됩니다:
-
-```markdown
-# 조례명
-
-# 기본정보
-| 항목 | 내용 |   ← 지자체명, 공포일자, 시행일자, 담당부서, 원문링크
-
-# 조문
-## 제N장 장제목      ← 장/절 구분 (있는 경우)
-### 제N조(조제목)    ← 조문 헤딩
-본문 내용            ← 항(①②③...) / 호(1. 2. ...) / 목(가. 나. ...) 줄바꿈 처리됨
-
-## 부칙              ← 부칙 (있는 경우)
-```
-
-### 표 표기 설명
-
-| 표기 | 의미 |
-|------|------|
-| [조례명](링크) | 원문 파일이 있으며 클릭하면 마크다운 본문으로 이동 |
-| (미제정) | 해당 지자체가 탄소중립 관련 조례를 제정하지 않은 것으로 확인됨 |
-| (미확인) | 조례가 존재하나 법제처 API에 미등록되어 원문 수집 불가 |
-| (해당없음) | 독립적 자치 입법권이 없는 행정시이거나 타 광역시로 편입된 지역 |
-
-### 활용 예시
-
-```python
-# 특정 지자체 조례 직접 접근 (코드로 검색)
-# 서울특별시 마포구(코드 11440) 조례 파일: ordinances/11440_서울특별시_마포구_*.md
-
-# 전체 조례 목록은 이 README의 '조례 목록' 표 참고
-# 표 형식: | 코드 | 광역명 | 기초명 | 조례명(링크) |
-```
-
-## 조례 목록
-
-| 코드 | 광역명 | 기초명 | 조례명 |
-|------|--------|--------|--------|
-| 11000 | 서울특별시 | - | [서울특별시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/11000_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 코드 | 광역 | 기초 | 조례 |
+|------|------|------|------|
+| 11000 | 서울특별시 |  | [서울특별시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/11000_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 11110 | 서울특별시 | 종로구 | [서울특별시 종로구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/11110_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A2%85%EB%A1%9C%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 11140 | 서울특별시 | 중구 | [서울특별시 중구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/11140_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A4%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 11170 | 서울특별시 | 용산구 | [서울특별시 용산구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/11170_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%9A%A9%EC%82%B0%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -99,7 +56,7 @@ ordinances/
 | 11680 | 서울특별시 | 강남구 | [서울특별시 강남구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/11680_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EA%B0%95%EB%82%A8%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 11710 | 서울특별시 | 송파구 | [서울특별시 송파구 기후위기 대응을 위한 탄소중립 기본 조례](ordinances/11710_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%86%A1%ED%8C%8C%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 11740 | 서울특별시 | 강동구 | [서울특별시 강동구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/11740_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EA%B0%95%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 26000 | 부산광역시 | - | [부산광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/26000_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
+| 26000 | 부산광역시 |  | [부산광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/26000_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
 | 26110 | 부산광역시 | 중구 | [부산광역시 중구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/26110_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%A4%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 26140 | 부산광역시 | 서구 | [부산광역시 서구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/26140_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%84%9C%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 26170 | 부산광역시 | 동구 | [부산광역시 동구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/26170_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -116,7 +73,7 @@ ordinances/
 | 26500 | 부산광역시 | 수영구 | [부산광역시 수영구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/26500_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%88%98%EC%98%81%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 26530 | 부산광역시 | 사상구 | [부산광역시 사상구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/26530_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%82%AC%EC%83%81%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 26710 | 부산광역시 | 기장군 | [부산광역시 기장군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/26710_%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%EC%9E%A5%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 27000 | 대구광역시 | - | [대구광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/27000_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 27000 | 대구광역시 |  | [대구광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/27000_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 27110 | 대구광역시 | 중구 | [대구광역시 중구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/27110_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%A4%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 27140 | 대구광역시 | 동구 | [대구광역시 동구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/27140_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 27170 | 대구광역시 | 서구 | [대구광역시 서구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/27170_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%84%9C%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -126,7 +83,7 @@ ordinances/
 | 27290 | 대구광역시 | 달서구 | [대구광역시달서구 탄소중립·녹색성장 기본 조례](ordinances/27290_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%EB%8B%AC%EC%84%9C%EA%B5%AC_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 27710 | 대구광역시 | 달성군 | [대구광역시 달성군 탄소중립ㆍ녹색성장 기본 조례](ordinances/27710_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8B%AC%EC%84%B1%EA%B5%B0_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 27720 | 대구광역시 | 군위군 | [대구광역시 군위군 저탄소 녹색성장 기본조례](ordinances/27720_%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B5%B0%EC%9C%84%EA%B5%B0_%EC%A0%80%ED%83%84%EC%86%8C_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
-| 28000 | 인천광역시 | - | [인천광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/28000_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 28000 | 인천광역시 |  | [인천광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/28000_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 28110 | 인천광역시 | 중구 | [인천광역시 중구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/28110_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%A4%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 28140 | 인천광역시 | 동구 | [인천광역시 동구 기후위기 대응을 위한 탄소중립, 녹색성장 기본 조례](ordinances/28140_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%2C_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 28177 | 인천광역시 | 미추홀구 | [인천광역시 미추홀구 기후위기 대응을 위한 탄소중립 ㆍ 녹색성장 기본조례](ordinances/28177_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%AF%B8%EC%B6%94%ED%99%80%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%E3%86%8D_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
@@ -136,27 +93,27 @@ ordinances/
 | 28245 | 인천광역시 | 계양구 | [인천광역시 계양구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/28245_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B3%84%EC%96%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 28260 | 인천광역시 | 서구 | [인천광역시 서구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/28260_%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%84%9C%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 28710 | 인천광역시 | 강화군 | [강화군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/28710_%EA%B0%95%ED%99%94%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 28720 | 인천광역시 | 옹진군 | (미제정) |
-| 29000 | 광주광역시 | - | [광주광역시 기후위기 대응 기본 조례](ordinances/29000_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 28720 | 인천광역시 | 옹진군 | (미확인) |
+| 29000 | 광주광역시 |  | [광주광역시 기후위기 대응 기본 조례](ordinances/29000_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 29110 | 광주광역시 | 동구 | [광주광역시 동구 기후위기 대응 기본 조례](ordinances/29110_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 29140 | 광주광역시 | 서구 | [광주광역시 서구 기후위기 대응 기본 조례](ordinances/29140_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%84%9C%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 29155 | 광주광역시 | 남구 | [광주광역시 남구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/29155_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%82%A8%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 29170 | 광주광역시 | 북구 | [광주광역시 북구 기후위기 대응을 위한 탄소중립 녹색성장 기본 조례](ordinances/29170_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%B6%81%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 29200 | 광주광역시 | 광산구 | [광주광역시 광산구 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/29200_%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B4%91%EC%82%B0%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
-| 30000 | 대전광역시 | - | [대전광역시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/30000_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 30000 | 대전광역시 |  | [대전광역시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/30000_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 30110 | 대전광역시 | 동구 | [대전광역시 동구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/30110_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 30140 | 대전광역시 | 중구 | [대전광역시 중구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/30140_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%A4%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 30170 | 대전광역시 | 서구 | [대전광역시 서구 탄소중립·녹색성장 기본 조례](ordinances/30170_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%84%9C%EA%B5%AC_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 30200 | 대전광역시 | 유성구 | [대전광역시 유성구 탄소중립·녹색성장 기본조례](ordinances/30200_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%9C%A0%EC%84%B1%EA%B5%AC_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
 | 30230 | 대전광역시 | 대덕구 | [대전광역시 대덕구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/30230_%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8C%80%EB%8D%95%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 31000 | 울산광역시 | - | [울산광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/31000_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 31000 | 울산광역시 |  | [울산광역시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/31000_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 31110 | 울산광역시 | 중구 | [울산광역시 중구 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/31110_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%A4%91%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 31140 | 울산광역시 | 남구 | [울산광역시 남구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/31140_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%82%A8%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 31170 | 울산광역시 | 동구 | [울산광역시 동구 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/31170_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%8F%99%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
-| 31200 | 울산광역시 | 북구 | (미확인) |
+| 31200 | 울산광역시 | 북구 | [울산광역시 북구 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/31200_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EB%B6%81%EA%B5%AC_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 31710 | 울산광역시 | 울주군 | [울산광역시 울주군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/31710_%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C_%EC%9A%B8%EC%A3%BC%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 36000 | 세종특별자치시 | - | [세종특별자치시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/36000_%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 41000 | 경기도 | - | [경기도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본조례](ordinances/41000_%EA%B2%BD%EA%B8%B0%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
+| 36000 | 세종특별자치시 |  | [세종특별자치시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/36000_%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 41000 | 경기도 |  | [경기도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본조례](ordinances/41000_%EA%B2%BD%EA%B8%B0%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
 | 41110 | 경기도 | 수원시 | [수원시 탄소중립 기본 조례](ordinances/41110_%EC%88%98%EC%9B%90%EC%8B%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 41130 | 경기도 | 성남시 | [성남시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/41130_%EC%84%B1%EB%82%A8%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 41150 | 경기도 | 의정부시 | [의정부시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/41150_%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -188,7 +145,7 @@ ordinances/
 | 41800 | 경기도 | 연천군 | [연천군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/41800_%EC%97%B0%EC%B2%9C%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 41820 | 경기도 | 가평군 | [가평군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 조례](ordinances/41820_%EA%B0%80%ED%8F%89%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EC%A1%B0%EB%A1%80.md) |
 | 41830 | 경기도 | 양평군 | [양평군 기후위기 대응을 위한 탄소중립 기본조례](ordinances/41830_%EC%96%91%ED%8F%89%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
-| 43000 | 충청북도 | - | [충청북도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/43000_%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 43000 | 충청북도 |  | [충청북도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/43000_%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 43110 | 충청북도 | 청주시 | [청주시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/43110_%EC%B2%AD%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 43130 | 충청북도 | 충주시 | [충주시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/43130_%EC%B6%A9%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 43150 | 충청북도 | 제천시 | [제천시 탄소중립·녹색성장 기본 조례](ordinances/43150_%EC%A0%9C%EC%B2%9C%EC%8B%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -200,7 +157,7 @@ ordinances/
 | 43760 | 충청북도 | 괴산군 | [괴산군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/43760_%EA%B4%B4%EC%82%B0%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 43770 | 충청북도 | 음성군 | [음성군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/43770_%EC%9D%8C%EC%84%B1%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 43800 | 충청북도 | 단양군 | [단양군 탄소중립 녹색성장 기본 조례](ordinances/43800_%EB%8B%A8%EC%96%91%EA%B5%B0_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 44000 | 충청남도 | - | [충청남도 탄소중립ㆍ녹색성장 기본 조례](ordinances/44000_%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 44000 | 충청남도 |  | [충청남도 탄소중립ㆍ녹색성장 기본 조례](ordinances/44000_%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 44130 | 충청남도 | 천안시 | [천안시 기후위기 대응을 위한 탄소중립 ·녹색성장 조례](ordinances/44130_%EC%B2%9C%EC%95%88%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EC%A1%B0%EB%A1%80.md) |
 | 44150 | 충청남도 | 공주시 | [공주시 기후위기 대응을 위한 탄소중립 녹색성장 기본 조례](ordinances/44150_%EA%B3%B5%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 44180 | 충청남도 | 보령시 | [보령시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/44180_%EB%B3%B4%EB%A0%B9%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -216,7 +173,7 @@ ordinances/
 | 44800 | 충청남도 | 홍성군 | [홍성군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/44800_%ED%99%8D%EC%84%B1%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 44810 | 충청남도 | 예산군 | [예산군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 조례](ordinances/44810_%EC%98%88%EC%82%B0%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EC%A1%B0%EB%A1%80.md) |
 | 44825 | 충청남도 | 태안군 | [태안군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/44825_%ED%83%9C%EC%95%88%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 46000 | 전라남도 | - | [전라남도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/46000_%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 46000 | 전라남도 |  | [전라남도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/46000_%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 46110 | 전라남도 | 목포시 | [목포시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/46110_%EB%AA%A9%ED%8F%AC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 46130 | 전라남도 | 여수시 | [여수시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/46130_%EC%97%AC%EC%88%98%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 46150 | 전라남도 | 순천시 | [순천시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/46150_%EC%88%9C%EC%B2%9C%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -239,7 +196,7 @@ ordinances/
 | 46890 | 전라남도 | 완도군 | [완도군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/46890_%EC%99%84%EB%8F%84%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 46900 | 전라남도 | 진도군 | [진도군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/46900_%EC%A7%84%EB%8F%84%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 46910 | 전라남도 | 신안군 | [신안군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/46910_%EC%8B%A0%EC%95%88%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 47000 | 경상북도 | - | [경상북도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/47000_%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 47000 | 경상북도 |  | [경상북도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/47000_%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 47110 | 경상북도 | 포항시 | [포항시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/47110_%ED%8F%AC%ED%95%AD%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 47130 | 경상북도 | 경주시 | [경주시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/47130_%EA%B2%BD%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 47150 | 경상북도 | 김천시 | [김천시 기후위기 대응을 위한 탄소중립· 녹색성장 기본조례](ordinances/47150_%EA%B9%80%EC%B2%9C%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
@@ -262,7 +219,7 @@ ordinances/
 | 47920 | 경상북도 | 봉화군 | [봉화군 저탄소 녹색성장 기본 조례](ordinances/47920_%EB%B4%89%ED%99%94%EA%B5%B0_%EC%A0%80%ED%83%84%EC%86%8C_%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 47930 | 경상북도 | 울진군 | [울진군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본조례](ordinances/47930_%EC%9A%B8%EC%A7%84%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
 | 47940 | 경상북도 | 울릉군 | [울릉군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/47940_%EC%9A%B8%EB%A6%89%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 48000 | 경상남도 | - | [경상남도 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/48000_%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 48000 | 경상남도 |  | [경상남도 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/48000_%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 48120 | 경상남도 | 창원시 | [창원시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/48120_%EC%B0%BD%EC%9B%90%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 48170 | 경상남도 | 진주시 | [진주시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/48170_%EC%A7%84%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 48220 | 경상남도 | 통영시 | [통영시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/48220_%ED%86%B5%EC%98%81%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -281,8 +238,8 @@ ordinances/
 | 48870 | 경상남도 | 함양군 | [함양군 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/48870_%ED%95%A8%EC%96%91%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
 | 48880 | 경상남도 | 거창군 | [거창군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/48880_%EA%B1%B0%EC%B0%BD%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 48890 | 경상남도 | 합천군 | [합천군 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/48890_%ED%95%A9%EC%B2%9C%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
-| 50000 | 제주특별자치도 | - | [제주특별자치도 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/50000_%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 51000 | 강원특별자치도 | - | [강원특별자치도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/51000_%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 50000 | 제주특별자치도 |  | [제주특별자치도 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/50000_%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 51000 | 강원특별자치도 |  | [강원특별자치도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/51000_%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 51110 | 강원특별자치도 | 춘천시 | [춘천시 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/51110_%EC%B6%98%EC%B2%9C%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 51130 | 강원특별자치도 | 원주시 | [원주시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/51130_%EC%9B%90%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 51150 | 강원특별자치도 | 강릉시 | [강릉시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/51150_%EA%B0%95%EB%A6%89%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
@@ -300,8 +257,8 @@ ordinances/
 | 51800 | 강원특별자치도 | 양구군 | [양구군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본조례](ordinances/51800_%EC%96%91%EA%B5%AC%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
 | 51810 | 강원특별자치도 | 인제군 | [인제군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/51810_%EC%9D%B8%EC%A0%9C%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 51820 | 강원특별자치도 | 고성군 | [고성군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/51820_%EA%B3%A0%EC%84%B1%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-| 51830 | 강원특별자치도 | 양양군 | (미확인) |
-| 52000 | 전북특별자치도 | - | [전북특별자치도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/52000_%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 51830 | 강원특별자치도 | 양양군 | [양양군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/51830_%EC%96%91%EC%96%91%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
+| 52000 | 전북특별자치도 |  | [전북특별자치도 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/52000_%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 52110 | 전북특별자치도 | 전주시 | [전주시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/52110_%EC%A0%84%EC%A3%BC%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 52130 | 전북특별자치도 | 군산시 | [군산시 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/52130_%EA%B5%B0%EC%82%B0%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 52140 | 전북특별자치도 | 익산시 | [익산시 기후위기 대응을 위한 탄소중립·녹색성장 기본조례](ordinances/52140_%EC%9D%B5%EC%82%B0%EC%8B%9C_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8%EC%A1%B0%EB%A1%80.md) |
@@ -316,5 +273,3 @@ ordinances/
 | 52770 | 전북특별자치도 | 순창군 | [순창군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/52770_%EC%88%9C%EC%B0%BD%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 52790 | 전북특별자치도 | 고창군 | [고창군 기후위기 대응을 위한 탄소중립·녹색성장 기본 조례](ordinances/52790_%EA%B3%A0%EC%B0%BD%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%C2%B7%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
 | 52800 | 전북특별자치도 | 부안군 | [부안군 기후위기 대응을 위한 탄소중립ㆍ녹색성장 기본 조례](ordinances/52800_%EB%B6%80%EC%95%88%EA%B5%B0_%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0_%EB%8C%80%EC%9D%91%EC%9D%84_%EC%9C%84%ED%95%9C_%ED%83%84%EC%86%8C%EC%A4%91%EB%A6%BD%E3%86%8D%EB%85%B9%EC%83%89%EC%84%B1%EC%9E%A5_%EA%B8%B0%EB%B3%B8_%EC%A1%B0%EB%A1%80.md) |
-|  | 제주특별자치도 | 서귀포시 | (해당없음) |
-|  | 제주특별자치도 | 제주시 | (해당없음) |
